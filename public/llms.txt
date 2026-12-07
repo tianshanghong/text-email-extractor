@@ -1,0 +1,16 @@
+# TextEmailExtractor
+
+> Free, 100% browser-local online Email Extractor tool for extracting, deduplicating, filtering, and exporting email addresses from raw text and local files without server uploads.
+
+## Key Features
+- 100% client-side execution: pasted text and dropped files never leave the user's device.
+- Multi-file drag-and-drop and picker support for `.txt`, `.csv`, `.html`, `.htm`, `.eml`, `.log`, `.json`, and `.md`.
+- Smart extraction: handles `+` tags, dots, hyphens, subdomains, HTML entities, and `mailto:` links while stripping surrounding punctuation and excluding non-email filenames (`logo@2x.png`, `.webp`, `.svg`, `.css`, `.js`, `.woff2`).
+- Filtering and sorting: deduplication, lowercase normalization, A–Z sort, domain sort, one-click free email provider exclusion (`gmail.com`, `yahoo.com`, `outlook.com`, `hotmail.com`, `icloud.com`, `aol.com`, `live.com`, `msn.com`, `proton.me`, `protonmail.com`), include-domain rules, and keyword/domain exclusion.
+- Export formats: custom separators (new line, comma, comma + space, semicolon, pipe, custom), batch chunk grouping every N addresses, one-click clipboard copy, `.txt` download, and RFC-4180 `.csv` export (`email,domain`).
+
+## Canonical URLs
+- Main Email Extractor Tool: https://textemailextractor.com/
+- About & Contact: https://textemailextractor.com/about
+- Privacy Policy: https://textemailextractor.com/privacy
+- Terms of Service: https://textemailextractor.com/terms

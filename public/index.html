@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Extractor – Extract Emails from Text Free Online</title>
+  <meta name="description" content="Free online Email Extractor tool. Paste text or drop TXT, CSV, HTML, and log files to extract, deduplicate, filter by domain, and export emails locally." />
+  <link rel="canonical" href="https://textemailextractor.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:title" content="Email Extractor – Extract Emails from Text Free Online" />
+  <meta property="og:description" content="Free online Email Extractor tool. Paste text or drop TXT, CSV, HTML, and log files to extract, deduplicate, filter by domain, and export emails locally." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://textemailextractor.com/" />
+  <meta property="og:site_name" content="TextEmailExtractor" />
+  <meta property="og:image" content="https://textemailextractor.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Email Extractor – Extract Emails from Text Free Online" />
+  <meta name="twitter:description" content="Free online Email Extractor tool. Paste text or drop TXT, CSV, HTML, and log files to extract, deduplicate, filter by domain, and export emails locally." />
+  <meta name="twitter:image" content="https://textemailextractor.com/og-image.png" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TextEmailExtractor",
+    "url": "https://textemailextractor.com/",
+    "description": "Free online Email Extractor tool that parses pasted text and local files inside your browser to extract, deduplicate, filter by domain, and export email addresses with zero server uploads.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I extract emails from text online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paste your raw text into the input box or drop supported files like TXT, CSV, HTML, EML, or LOG directly into the tool. Valid email addresses are extracted instantly inside your browser, cleaned of surrounding punctuation and duplicates, and ready to copy or export as TXT or CSV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my pasted text or uploaded file sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. TextEmailExtractor runs 100% locally in your browser using JavaScript and the HTML5 FileReader API. Your pasted notes, email threads, and dropped files never leave your device, and nothing is uploaded, logged, or stored on any server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which file formats are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can drop or select multiple local files in .txt, .csv, .html, .htm, .eml, .log, .json, and .md formats. The tool reads each file locally on your device, merges the extracted email addresses, and automatically skips non-email asset names such as logo@2x.png or icon@2x.svg."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why use a web email extractor instead of a Chrome extension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Browser extensions often request broad permissions to read and modify data across every website you visit. A static, browser-local web tool requires zero installation and zero account permissions, working only on the exact text or local files you paste or drop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I filter out Gmail or Yahoo addresses for B2B lists?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enable the \"Exclude free providers\" checkbox to automatically filter out gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, aol.com, live.com, msn.com, proton.me, and protonmail.com. You can also combine it with \"Only include domains\" or \"Exclude domains / keywords\" such as noreply or example.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much text can the extractor process, and how does deduplication work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because extraction runs directly in your browser memory, it handles thousands of lines of logs, CRM exports, or email threads in milliseconds. Deduplication compares addresses case-insensitively so duplicates like Alice@Acme.com and alice@acme.com collapse into a single clean entry."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="24" height="24" />
+        <span>TextEmailExtractor</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/" aria-current="page">Extractor</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="tool-section" aria-label="Email Extractor Tool">
+        <div class="tool-header">
+          <h1>Free Online Email Extractor — Extract Emails from Text</h1>
+          <div class="trust-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>100% Local in Browser — Your text never leaves your device</span>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <div class="panel" id="input-panel">
+            <div class="panel-bar">
+              <label class="panel-label" for="input-text">Raw Text or Local Files</label>
+              <div class="btn-group">
+                <button type="button" class="btn btn-subtle" id="btn-sample">Load Sample</button>
+                <button type="button" class="btn btn-subtle" id="btn-clear">Clear</button>
+              </div>
+            </div>
+
+            <textarea
+              id="input-text"
+              class="code-textarea code-textarea--input"
+              placeholder="Paste email threads, HTML source, CSV exports, CRM notes, server logs, or bounce reports here..."
+              spellcheck="false"
+            ></textarea>
+
+            <div class="input-meta">
+              <span id="input-meta">0 chars · 0 lines</span>
+              <span>Decodes mailto: links &amp; cleans punctuation</span>
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Drop .txt, .csv, .html, .eml, .log, .json, .md</span>
+              </div>
+              <label class="file-picker-label" for="file-input">Browse files</label>
+              <input
+                type="file"
+                id="file-input"
+                class="sr-only"
+                multiple
+                accept=".txt,.csv,.html,.htm,.eml,.log,.json,.md"
+              />
+            </div>
+
+            <div id="file-badges" class="file-badges" hidden></div>
+            <div id="status-note" class="status-note" role="status" aria-live="polite" hidden></div>
+
+            <div class="controls-box" aria-label="Extraction and filtering options">
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" id="opt-dedupe" checked />
+                  <span>Remove duplicates</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-lowercase" checked />
+                  <span>Lowercase</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-sort-az" />
+                  <span>Sort A–Z</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-sort-domain" />
+                  <span>Sort by domain</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="opt-exclude-free" />
+                  <span>Exclude free providers</span>
+                </label>
+              </div>
+
+              <div class="controls-row">
+                <div class="field-group">
+                  <label for="opt-separator">Output separator</label>
+                  <div class="separator-wrap">
+                    <select id="opt-separator" class="field-control">
+                      <option value="newline" selected>New Line</option>
+                      <option value="comma">Comma (,)</option>
+                      <option value="comma-space">Comma + Space (, )</option>
+                      <option value="semicolon">Semicolon (;)</option>
+                      <option value="pipe">Pipe (|)</option>
+                      <option value="custom">Custom</option>
+                    </select>
+                    <input
+                      type="text"
+                      id="opt-custom-separator"
+                      class="field-control custom-sep-input"
+                      placeholder="Custom"
+                      aria-label="Custom separator text"
+                      hidden
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="opt-chunk-size">Group into chunks of N (0 = off)</label>
+                  <input
+                    type="number"
+                    id="opt-chunk-size"
+                    class="field-control"
+                    min="0"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+              </div>
+
+              <div class="controls-row">
+                <div class="field-group">
+                  <label for="opt-include-domains">Only include domains</label>
+                  <input
+                    type="text"
+                    id="opt-include-domains"
+                    class="field-control"
+                    placeholder="e.g. acme.com, partner.org"
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="opt-exclude-keywords">Exclude domains / keywords</label>
+                  <input
+                    type="text"
+                    id="opt-exclude-keywords"
+                    class="field-control"
+                    placeholder="e.g. noreply, example.com"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" aria-label="Extraction results">
+            <div class="stats-strip">
+              <div class="stat-card">
+                <span class="stat-value" id="stat-total">0</span>
+                <span class="stat-label">Total Found</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-unique">0</span>
+                <span class="stat-label">Unique Emails</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value" id="stat-domains">0</span>
+                <span class="stat-label">Unique Domains</span>
+              </div>
+            </div>
+
+            <div class="panel-bar">
+              <label class="panel-label" for="output-text">Extracted Emails</label>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="btn-copy" disabled>Copy Results</button>
+                <button type="button" class="btn" id="btn-download-txt" disabled>Download .txt</button>
+                <button type="button" class="btn" id="btn-download-csv" disabled>Download .csv</button>
+              </div>
+            </div>
+
+            <textarea
+              id="output-text"
+              class="code-textarea code-textarea--output"
+              readonly
+              placeholder="Extracted emails will appear here automatically..."
+              spellcheck="false"
+            ></textarea>
+
+            <details class="domain-breakdown">
+              <summary>Domain Breakdown</summary>
+              <p class="domain-empty" id="domain-empty">Extract emails to see the domain distribution.</p>
+              <ul class="domain-list" id="domain-list" hidden></ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-section">
+        <article class="editorial-block">
+          <h2>How to Extract Emails from Text Online</h2>
+          <p>
+            TextEmailExtractor pulls clean, deduplicated email lists out of messy text in seconds with zero sign-up or uploads. Everything runs locally inside your browser tab, making it fast and safe for work notes, logs, and client records.
+          </p>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h3>Paste Text or Drop Files</h3>
+              <p>Paste raw text from emails, web pages, or spreadsheets, or drop local TXT, CSV, HTML, EML, LOG, JSON, or Markdown files directly into the input panel.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h3>Filter, Clean, and Sort</h3>
+              <p>Deduplicate addresses, normalize casing, sort alphabetically or by domain, exclude free webmail providers, or match specific company domains in real time.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h3>Copy or Export to TXT / CSV</h3>
+              <p>Copy formatted results in one click, split batches with chunk grouping, or download an RFC-4180 CSV file with separate email and domain columns.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-block">
+          <h2>Key Features at a Glance</h2>
+          <p>
+            Most legacy online extractors only scan basic strings and leave behind broken markup, retina image filenames, and duplicate entries. TextEmailExtractor combines accurate pattern cleanup with modern filtering and batch export controls.
+          </p>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>TextEmailExtractor</th>
+                  <th>Legacy Online Extractors</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Privacy Architecture</td>
+                  <td>100% browser-local execution; zero server uploads</td>
+                  <td>Often submits text via form POST to remote servers</td>
+                </tr>
+                <tr>
+                  <td>Multi-File Drag &amp; Drop</td>
+                  <td>Reads multiple TXT, CSV, HTML, EML, LOG, JSON, and MD files locally</td>
+                  <td>Manual copy-paste only or single small file limit</td>
+                </tr>
+                <tr>
+                  <td>False-Positive Filtering</td>
+                  <td>Automatically ignores asset names like <code>logo@2x.png</code> and <code>.woff2</code></td>
+                  <td>Frequently captures image retina suffixes and code artifacts</td>
+                </tr>
+                <tr>
+                  <td>HTML &amp; Mailto Cleanup</td>
+                  <td>Decodes <code>mailto:</code> links, <code>%40</code>/<code>%2B</code>, and strips <code>&lt; &gt; ( ) , ; .</code></td>
+                  <td>Leaves query parameters or punctuation attached</td>
+                </tr>
+                <tr>
+                  <td>B2B Domain Controls</td>
+                  <td>One-click free-provider exclusion plus allow/exclude domain rules</td>
+                  <td>Basic duplicate removal and separator choice only</td>
+                </tr>
+                <tr>
+                  <td>Batch &amp; Spreadsheet Export</td>
+                  <td>Live domain breakdown, chunk grouping every N rows, and RFC-4180 CSV</td>
+                  <td>Plain text copy box with no structured CSV export</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="editorial-block">
+          <h2>Supported Inputs &amp; Common Use Cases</h2>
+          <p>
+            Whether you are cleaning an existing contact database or auditing bounce logs, the extractor normalizes punctuation, whitespace, and HTML entities automatically before outputting clean addresses.
+          </p>
+          <div class="usecase-grid">
+            <div class="usecase-item">
+              <h3>Forwarded Email Threads &amp; EML Files</h3>
+              <p>Pull every sender and recipient out of long To, Cc, and Reply-To headers wrapped in display names and angle brackets.</p>
+            </div>
+            <div class="usecase-item">
+              <h3>CRM Notes &amp; Messy CSV Exports</h3>
+              <p>Separate email addresses buried inside unstructured call notes, spreadsheet cells, and mixed-case lead imports.</p>
+            </div>
+            <div class="usecase-item">
+              <h3>HTML Source &amp; Web Copy</h3>
+              <p>Decode <code>mailto:</code> href attributes, URL-encoded <code>%40</code> signs, and HTML entities while skipping CSS, JS, and retina image filenames.</p>
+            </div>
+            <div class="usecase-item">
+              <h3>Server Logs &amp; Bounce Reports</h3>
+              <p>Parse SMTP delivery logs, JSON payloads, and bounce summaries to isolate failed recipients or group domains for cleanup.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-block">
+          <h2>100% Private Browser-Local Processing</h2>
+          <p>
+            Email lists, customer logs, and internal threads contain sensitive personal and business information. Traditional web extractors send pasted text to backend scripts, exposing your data to third-party servers and access logs.
+          </p>
+          <p>
+            Browser extensions can carry even broader risk because many request permission to read and alter content across every tab you open. TextEmailExtractor avoids both problems by running entirely as static HTML and JavaScript inside your current browser tab using the local HTML5 FileReader API.
+          </p>
+          <div class="privacy-callout">
+            Zero uploads, zero accounts, and zero server-side storage: disconnecting from the internet after the page loads will still extract and export your text identically.
+          </div>
+        </article>
+
+        <article class="editorial-block">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>How do I extract emails from text online?</h3>
+              <p>Paste your raw text into the input box or drop supported files like TXT, CSV, HTML, EML, or LOG directly into the tool. Valid email addresses are extracted instantly inside your browser, cleaned of surrounding punctuation and duplicates, and ready to copy or export as TXT or CSV.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Is my pasted text or uploaded file sent to a server?</h3>
+              <p>No. TextEmailExtractor runs 100% locally in your browser using JavaScript and the HTML5 FileReader API. Your pasted notes, email threads, and dropped files never leave your device, and nothing is uploaded, logged, or stored on any server.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Which file formats are supported?</h3>
+              <p>You can drop or select multiple local files in .txt, .csv, .html, .htm, .eml, .log, .json, and .md formats. The tool reads each file locally on your device, merges the extracted email addresses, and automatically skips non-email asset names such as logo@2x.png or icon@2x.svg.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why use a web email extractor instead of a Chrome extension?</h3>
+              <p>Browser extensions often request broad permissions to read and modify data across every website you visit. A static, browser-local web tool requires zero installation and zero account permissions, working only on the exact text or local files you paste or drop.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How can I filter out Gmail or Yahoo addresses for B2B lists?</h3>
+              <p>Enable the "Exclude free providers" checkbox to automatically filter out gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, aol.com, live.com, msn.com, proton.me, and protonmail.com. You can also combine it with "Only include domains" or "Exclude domains / keywords" such as noreply or example.com.</p>
+            </div>
+            <div class="faq-item">
+              <h3>How much text can the extractor process, and how does deduplication work?</h3>
+              <p>Because extraction runs directly in your browser memory, it handles thousands of lines of logs, CRM exports, or email threads in milliseconds. Deduplication compares addresses case-insensitively so duplicates like Alice@Acme.com and alice@acme.com collapse into a single clean entry.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 TextEmailExtractor.com — 100% browser-local email extraction.</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Google Analytics 4 (GA4) Placeholder — Replace G-XXXXXXXXXX and uncomment when ready
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <!-- Microsoft Clarity Placeholder — Replace CLARITY_PROJECT_ID and uncomment when ready
+  <script>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "CLARITY_PROJECT_ID");
+  </script>
+  -->
+</body>
+</html>
