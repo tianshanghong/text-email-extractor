@@ -43,12 +43,23 @@ Then open `http://localhost:8080`.
 ## Self-Hosting on Cloudflare Workers Static Assets
 
 1. Update `domains` in `cloudflare.config.ts` to your own domain (or set `workersDev: true` to test on `*.workers.dev`).
-2. Deploy the `public/` directory with the official Cloudflare CLI (`cf`):
+2. Deploy the `public/` directory directly with the official Cloudflare CLI (`cf`):
 
 ```bash
 cf auth login
 cf deploy ./public
 ```
+
+### Optional Build-Time Analytics Injection
+
+If you want to inject Google Tag Manager / GA4 or Microsoft Clarity at deploy time without committing tracking IDs into `public/`, provide `GTM_ID` and/or `CLARITY_ID` via CI environment variables or a gitignored `.env.local` file, then build `./dist` before deploying:
+
+```bash
+node scripts/prepare-deploy.mjs
+cf deploy ./dist
+```
+
+When `CLARITY_ID` is set, the build script automatically adds `data-clarity-mask="true"` to all sensitive extractor input/output fields.
 
 ## Links
 
